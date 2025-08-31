@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Branch Predictor Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Branch Predictor Arena</h1>
+      <p>Microarchitecture simulation comparing branch prediction strategies on synthetic traces.</p>
+    </header>
+
+    <section class="controls">
+      <label>
+        Trace Type
+        <select id="traceType">
+          <option value="loop">Loop-Heavy</option>
+          <option value="correlated">Correlated</option>
+          <option value="mixed">Mixed</option>
+        </select>
+      </label>
+      <label>Length <input id="length" type="range" min="120" max="1000" value="420" /></label>
+      <label>Speed <input id="speed" type="range" min="1" max="100" value="72" /></label>
+      <button id="gen">Generate Trace</button>
+      <button id="step">Step</button>
+      <button id="run">Run</button>
+      <button id="reset">Reset Predictors</button>
+      <span id="status">Ready</span>
+    </section>
+
+    <canvas id="chart" width="1120" height="620"></canvas>
+    <section id="metrics" class="metrics"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
